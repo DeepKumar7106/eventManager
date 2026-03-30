@@ -1,0 +1,80 @@
+@use 'mixins';
+@use 'base';
+@use 'variables' as *;
+@use 'sass:color' as c;
+
+.competition {
+    @include mixins.section-style();
+    margin-block:1rem;
+    padding: 2rem;
+
+    &__heading {
+        @include mixins.flex-center(row);
+        justify-content: start;
+        width: 100%;
+        padding: 1rem;
+        position: relative;
+        
+        &--image {
+            height: 5vh;
+        }
+        
+        &--text {
+            padding-inline: 1rem;
+            color: $blue-900;
+            font-size: clamp(1.2rem, 2vw, 2rem);
+        }
+
+        &--list-toggle {
+            $toggle-size: 6vh;
+            margin-left: auto;
+            width: $toggle-size;
+            height: calc($toggle-size * 0.5);
+            background: $blue-900;
+            border-radius: $toggle-size;
+            position: relative;
+            padding: 1px;
+
+            &::after {
+                content: "";
+                width: calc($toggle-size * 0.5 * 0.8);
+                aspect-ratio: 1 / 1;
+                position: absolute;
+                top: 10%;
+                left: 5%;
+                // right: 5%;
+                background: $white;
+                border-radius: inherit;
+            }
+        }
+
+        &::after {
+            content: "";
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, $blue-700, $blue-500, $blue-300, transparent);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+    }
+
+    &__list-wrapper {
+        margin-inline: 1rem;
+        padding: 1rem;
+        font-size: clamp(1.2rem, 1.5vw, 2rem);
+
+        &--item {
+            padding-block: 0.5rem;
+            border-bottom: 1px solid $blue-500;
+            
+            p:last-child {
+                display: none;
+            }
+
+            &:last-child {
+                border: none;
+            }
+        }
+    }
+}

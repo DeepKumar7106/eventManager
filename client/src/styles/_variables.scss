@@ -1,0 +1,13 @@
+@use 'sass:color'; //import ba-bye, use @use and make sure to import required modules
+
+//font and element colors (monochromatic theme)
+$blue-100: #caf0f8;
+$blue-300: #90e0ef;
+$blue-500: #00b4d8;
+$blue-700: #0077b6;
+$blue-900: #03045e;
+$black: #000814;
+$white: #f8f7ff;
+$grid-lines: color.adjust($blue-900, $lightness:60%);
+$grid-bg: color.adjust($blue-100, $lightness:5%);
+$grid-size: 50px;

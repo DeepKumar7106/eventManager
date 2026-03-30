@@ -1,0 +1,53 @@
+@use 'mixins';
+@use 'base';
+@use 'variables' as *;
+@use 'sass:color' as c;
+
+.header-navbar {
+    // @include mixins.flex-center(row);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: auto;
+    flex-direction: row-reverse;
+    position: fixed;
+    padding: 1rem 5rem;
+    width: 100%;
+    background: c.change($blue-100, $alpha:0.5);
+    z-index: 1;
+
+    &__theme-toggle {
+        $toggle-size: 6vh;
+        margin-left: auto;
+        width: $toggle-size;
+        height: calc($toggle-size * 0.5);
+        background: $blue-900;
+        border-radius: $toggle-size;
+        position: relative;
+        padding: 1px;
+
+        &::after {
+            content: "";
+            width: calc($toggle-size * 0.5 * 0.8);
+            aspect-ratio: 1 / 1;
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            // right: 5%;
+            background: $white;
+            border-radius: inherit;
+        }
+    }
+
+    &__login-button {
+        font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+        padding: 1rem;
+        width: 150px;
+        border-radius: 150px;
+        background: radial-gradient($blue-700, $blue-500);
+        color: $white;
+        border: none;
+        box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
+
+    }
+}

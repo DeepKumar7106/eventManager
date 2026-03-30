@@ -1,0 +1,59 @@
+@use 'mixins';
+@use 'base';
+@use 'variables' as *;
+@use 'sass:color' as c;
+
+.past-events {
+    width: 80%;
+    justify-items: center;
+
+    &__heading {
+        width: 70%;
+        text-align: center;
+        font-size: clamp(1.2rem, 2vw, 2.5rem);
+        color: $blue-500;
+        margin-block: 4rem 2rem;
+        border-bottom: 2px solid $blue-500;
+        
+        &--highlight {
+            font-size: clamp(1.3rem, 2.5vw, 3rem);
+            color: $blue-900;
+            margin-inline: 1rem;
+        }
+    }
+    
+    &__event-wrapper {
+        width: 90%;
+        padding: 2rem;
+        border-radius: 25px;
+        background:c.change($blue-100, $alpha:0.6) ;
+        margin-block: 1rem;
+        box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3),
+                    5px 5px 15px rgba(255, 255, 255, 0.5) inset;
+        
+        &--heading {
+            font-size: clamp(1.2rem, 2vw, 2.5rem);
+            margin-block: 1rem;
+            color: $blue-700;
+        }
+        
+        &--detail {
+            padding: 1rem;
+            font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+            margin-block: 1rem;
+            color: c.adjust($blue-700, $lightness:-10%);
+        }
+        
+        &--explore {
+            margin-left: 1rem;
+            font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+            padding: 1rem;
+            width: 150px;
+            border-radius: 150px;
+            background: $blue-500;
+            color: $white;
+            border: none;
+            box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
+        }
+    }
+}

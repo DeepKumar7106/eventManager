@@ -1,0 +1,106 @@
+@use 'mixins';
+@use 'base';
+@use 'variables' as *;
+@use 'sass:color' as c;
+
+.events-section {
+    height: fit-content;
+    @include mixins.flex-center(row);
+    @include mixins.section-style();
+    padding: 5rem;
+    anchor-name: --event-section;
+    
+
+}
+
+.events {
+    &__heading-wrapper {
+        
+        color: $blue-500;
+        h2 {
+            // margin-block: 0.5rem;
+            $college-fs : clamp(1.2rem, 2.5vw, 2.5rem); 
+            font-size: $college-fs;
+            @include mixins.flex-center(row);
+            justify-content: start;
+
+            .events__heading--line-two__hero {
+                color: $blue-900;
+                font-size: clamp(1.5rem, 4.5vw, 4rem);
+            }
+
+            .material-symbols-outlined {
+                padding: 0;
+                margin-left: 1rem;
+                font-size: $college-fs;
+                text-align: center;
+            }
+
+            .events__heading--line-two-college {
+                margin-inline: 0.5rem;
+            }
+        }
+        h3 {
+            font-weight: 200;
+            font-size: clamp(1.1rem, 2.5vw, 2rem);
+            
+            strong {
+                color: $blue-700;
+                font-weight: 800;
+            }
+        }
+        .events__heading--line-three {
+            @include mixins.flex-center(row);
+            justify-content: start;
+            color: $blue-700;
+            img {
+                height: 5vh;
+            }
+
+            span {
+                margin-inline: 0.5rem;
+            }
+        }
+    }
+
+    &__details-para {
+        width: 70%;
+        text-align: left;
+        margin: 1rem;
+        color: c.adjust($black, $lightness: 15%);
+        font-size: clamp(1rem, 1.5vw, 1.5rem);
+    }
+    
+    &__guidelines {
+        margin:2rem 1rem;
+        padding-inline: 1rem;
+        color: $black;
+        font-size: clamp(1rem, 1.5vw, 1.5rem);
+        &--heading {
+            margin-block-end: 1rem;
+            $line: linear-gradient(to right, $blue-700, $blue-500, $blue-300, transparent);
+            width: 60%;
+            position: relative;
+            &::after {
+                content: "";
+                width: 150%;
+                height: 2px;
+                background: $line;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+            }
+        }
+    }
+
+}
+
+.events__image {
+    height: 50vh;
+    object-fit: cover;
+    position: absolute;
+    bottom: calc(anchor(bottom --event-section) + 5%);
+    right: calc(anchor(right --event-section) + 5%);
+
+}
+
